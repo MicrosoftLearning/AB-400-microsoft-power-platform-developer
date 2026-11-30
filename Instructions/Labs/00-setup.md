@@ -1,7 +1,7 @@
 ---
 lab:
     title: 'Set up your lab environment'
-    description: 'Create a Power Platform developer environment, turn on code apps, install the developer tools, sign in to GitHub and GitHub Copilot, and import the base solution used by every lab in this course.'
+    description: 'Set up a Power Platform lab environment with Dataverse, turn on code apps, install the developer tools, sign in to GitHub and GitHub Copilot, and import the shared base solution.'
     level: 200
     duration: 30
     islab: false
@@ -11,30 +11,32 @@ lab:
 
 # Set up your lab environment
 
-Every lab in this course runs in the same Power Platform developer environment and reads the same equipment-provisioning data. In this guide, you set that environment up once: you create or select a developer environment, turn on code apps, install the tools the labs use, sign in to GitHub and GitHub Copilot, get the lab files, and import the base solution and sample data. Each lab's first task then confirms this starting point and continues from there, so complete this guide before you start lab 01.
+Use one dedicated Power Platform lab environment with Microsoft Dataverse for the whole course. In this guide, you set up the environment, turn on code apps, install the tools, sign in to GitHub and GitHub Copilot, and import the base solution and sample data. Complete this guide before you start lab 01.
 
 This exercise should take approximately **30** minutes to complete.
 
-## Create a developer environment
+## Set up a Dataverse lab environment
 
-Every lab needs a Power Platform environment of type **Developer**, with a Dataverse database. You only need one for the whole course.
+If your instructor or administrator provides a dedicated environment, use it instead of creating one. Confirm that it has Dataverse, that your lab account has the **System Administrator** security role, and that your account is licensed to run the apps and flows. Don't use your tenant's default or a production environment.
 
-1. If you already have access to a Developer-type environment for this course and you're an admin on it, confirm its name and skip ahead to the verification step at the end of this task.
-1. If you don't yet have access to any Power Platform environment, sign up for the free [Power Apps Developer Plan](https://aka.ms/PowerAppsDevPlan){:target="_blank"} at `https://aka.ms/PowerAppsDevPlan`. The Developer Plan provisions a Developer-type environment for you automatically, and supports up to three developer environments.
-1. If you already work in a Power Platform tenant and can create environments there, sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com){:target="_blank"} at `https://admin.powerplatform.microsoft.com`, select **Environments**, and then select **New**.
-1. Enter a name, such as `AB-400 labs`, choose a region, and set **Type** to **Trial**.
-1. Set **Add a Dataverse data store** to **Yes**, and then select **Next**.
-1. Choose a language and currency, select **Security group** to **None**, and then select **Save**. Wait a few minutes while the environment is provisioned.
+Otherwise, create a standard **Trial** environment. Use a work or school account with a [license that permits standard trial creation](https://learn.microsoft.com/power-platform/admin/create-environment#who-can-create-environments){:target="_blank"}. If you don't have an eligible license, you can try the [Power Apps trial](https://apps.powerapps.com/trial){:target="_blank"} if your tenant allows it. If trial signup or environment creation is blocked, ask your instructor or administrator to provide a lab environment.
 
-> **Important**: Don't turn this environment into a Managed Environment. Managed Environments need extra licensing for the apps and flows the labs build, and that's not reversible.
+1. Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com){:target="_blank"} at `https://admin.powerplatform.microsoft.com`, select **Manage** > **Environments**, and then select **New**.
+1. Set **Type** to **Trial** (not **Trial (subscription-based)**), choose a **Macro Region Geography**, and enter a name, such as `AB-400 labs`.
+1. Expand **Change default settings**. Leave **Make this a Managed Environment** set to **No**, set **Add a Dataverse data store?** to **Yes**, and select **Next**.
+1. Choose a language and currency. Under **Security group**, select the group your administrator specifies for the lab, or select **None** if your tenant permits open access across the tenant. Leave **Deploy sample apps and data?** set to **No**. Select **Save** and wait for provisioning to finish.
 
-Open the environment list and confirm your environment appears with **Type** set to **Developer** and status **Ready**. You'll select this same environment throughout the rest of this guide and in every lab.
+In **Manage** > **Environments**, confirm the environment is **Ready** and has a Dataverse database. If you created it using the steps above, confirm **Type** is **Trial**. A [standard trial](https://learn.microsoft.com/power-platform/admin/trial-environments){:target="_blank"} lasts 30 days. Check **Day(s) remain** in the environment details and export any work you want to keep before it expires.
+
+For either setup path, check **Settings** > **Product** > **Features** and confirm **Block unmanaged customizations** is **Off**. Labs 06–08 customize Dataverse components or import unmanaged solutions. If policy prevents this, ask for a different dedicated lab environment rather than changing organization policy.
+
+Leave Managed Environments disabled on a trial you create for the course. If your administrator provides a Managed Environment, it can be used only if it allows the lab customizations and your account has the [required Managed Environments licensing](https://learn.microsoft.com/power-platform/admin/managed-environment-licensing){:target="_blank"}.
 
 ## Turn on code apps
 
-Two labs in this course build Power Apps code apps, which need this environment setting turned on. It's a reversible setting, so turning it on now has no side effects on the other labs.
+Labs 04 and 05 build Power Apps code apps. Enabling the feature doesn't grant runtime access. Check that the account you'll use to run the published apps has a [qualifying license or billing entitlement](https://learn.microsoft.com/power-apps/developer/code-apps/overview#license-end-users-with-power-apps-premium){:target="_blank"}. For lab 08, confirm the account can run the flow with the connectors it uses. Creating a Trial environment doesn't assign these rights by itself.
 
-1. In the [Power Platform admin center](https://admin.powerplatform.microsoft.com){:target="_blank"} at `https://admin.powerplatform.microsoft.com`, select **Environments**, and then select the environment you created or selected in the previous task.
+1. In the [Power Platform admin center](https://admin.powerplatform.microsoft.com){:target="_blank"} at `https://admin.powerplatform.microsoft.com`, select **Manage** > **Environments**, and then select your lab environment.
 1. Select **Settings**.
 1. Expand **Product**, and then select **Features**.
 1. Find **Power Apps code apps**, and set the **Enable code apps** toggle to **On**.
@@ -120,12 +122,12 @@ Confirm your cloned `AB-400-microsoft-power-platform-developer` folder contains 
 Every Dataverse lab in this course reads and writes the same four tables: Employee, Device, Request, and Allowance. Import the solution that creates them once, here, so each lab can confirm it's there and start from the same sample data.
 
 1. Download [EquipmentProvisioningBase_managed.zip](https://raw.githubusercontent.com/MicrosoftLearning/AB-400-microsoft-power-platform-developer/main/Allfiles/shared/EquipmentProvisioningBase_managed.zip){:target="_blank"} from `https://raw.githubusercontent.com/MicrosoftLearning/AB-400-microsoft-power-platform-developer/main/Allfiles/shared/EquipmentProvisioningBase_managed.zip`.
-1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`.
-1. Confirm the environment selector in the top right shows the developer environment you set up earlier in this guide. Solutions import into the selected environment, and importing into the wrong one is the easiest mistake to make at this step.
+1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com` with the account you used for setup. If this is your first sign-in, follow the **Get started** prompts before continuing.
+1. Confirm the environment selector in the top right shows the lab environment you set up earlier in this guide. Solutions import into the selected environment, and importing into the wrong one is the easiest mistake to make at this step.
 1. Select **Solutions**, and then select **Import solution**.
 1. Select **Browse**, choose the file you downloaded, and select **Next**.
 1. Select **Import**, and wait about two minutes for the import to complete.
-1. When the import finishes, select **Solutions** again and confirm **Equipment Provisioning (base)** appears in the list.
+1. When the import finishes, select **Solutions** > **Managed** and confirm **Equipment Provisioning (base)** appears in the list.
 
 > **Note**: You only need to do this once per environment. If a later version of the base solution is already installed, the import is refused — if that happens, you can skip this step and move on to loading the sample data.
 
@@ -133,17 +135,17 @@ Every Dataverse lab in this course reads and writes the same four tables: Employ
 
 The base solution includes the **Equipment Provisioning** app and a repeatable way to load sample data into it.
 
-1. In the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, with your developer environment selected, select **Apps**, and then open **Equipment Provisioning**.
+1. In the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, with your lab environment selected, select **Apps**. On the **Equipment Provisioning** row, select **More commands** (**…**) > **Play**.
 1. In the app's site map, select **Requests**.
 1. On the command bar, select **Reset lab data**.
-1. Read the dialog that appears — it summarizes what it's about to create or restore — and then select **Refresh** to see the result once it finishes.
+1. Wait for the **Lab data reset** dialog. Review what was created or restored, select **OK**, and then select **Refresh** to see the results.
 1. Confirm the **Requests** view lists six requests numbered `REQ-SEED-001` through `REQ-SEED-006`.
 
 > **Note**: Every lab in this course runs **Reset lab data** again at its own start, so you always begin from the same known state, even if a previous lab left changes behind. It never deletes a row; it only restores seed rows that have drifted from their starting values.
 
 ## Summary
 
-You now have a Power Platform developer environment with code apps turned on, the developer tools this course uses, GitHub and GitHub Copilot signed in, a local copy of the lab files, and the base solution and sample data every lab depends on.
+You now have a Dataverse lab environment with code apps turned on, the developer tools this course uses, GitHub and GitHub Copilot signed in, a local copy of the lab files, and the base solution and sample data every lab depends on.
 
 Keep this environment for the rest of the course — don't delete it between labs. You're ready to start with lab 01.
 

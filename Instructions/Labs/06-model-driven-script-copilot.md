@@ -21,7 +21,7 @@ This exercise should take approximately **30** minutes to complete.
 
 To complete this exercise, you need:
 
-- A developer environment with Microsoft Dataverse, with the **Equipment Provisioning (base)** solution installed.
+- A Dataverse lab environment with the **Equipment Provisioning (base)** solution installed and **Block unmanaged customizations** turned off.
 - A Chromium-based browser with developer tools.
 - [Visual Studio Code](https://code.visualstudio.com/){:target="_blank"} at `https://code.visualstudio.com/`, with GitHub Copilot enabled.
 - A GitHub account with GitHub Copilot access (Copilot Free is sufficient for this exercise; see the setup instructions if your account can't use Copilot Free).

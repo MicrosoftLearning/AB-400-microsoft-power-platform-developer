@@ -31,7 +31,7 @@ This exercise should take approximately **30** minutes to complete.
 
 To complete this exercise, you need:
 
-- Your own Power Platform developer environment with Dataverse, where you have administrator rights (see [00-setup](./00-setup.md))
+- A Dataverse lab environment where you have administrator rights (see [00-setup](./00-setup.md)).
 - [Node.js](https://nodejs.org/){:target="_blank"} version 22 or later, available at `https://nodejs.org/`
 - A GitHub account with GitHub Copilot access (Copilot Free is sufficient)
 
@@ -41,7 +41,7 @@ To complete this exercise, you need:
 
 Every exercise that uses the equipment-provisioning scenario starts from the same supplied base solution. Confirm it's in place before you connect a client to it.
 
-1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, and confirm the environment selector shows the developer environment you intend to use.
+1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, and confirm the environment selector shows your lab environment.
 
 1. Select **Solutions**, and confirm that **Equipment Provisioning (base)** appears in the list.
 
