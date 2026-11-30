@@ -21,7 +21,7 @@ This exercise should take approximately **35** minutes to complete.
 
 This exercise starts from a supplied solution that contains a working, but naive, approval flow. You'll also need a Microsoft Entra service principal to authenticate the flow's Dataverse connection later in the exercise.
 
-1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, and confirm the environment selector shows the developer environment you're using for these exercises.
+1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, and confirm the environment selector shows your lab environment. It must allow unmanaged solution imports.
 
 1. Select **Solutions**, and confirm **Equipment Provisioning (base)** is listed. If it isn't, follow the import steps in [00-setup](./00-setup.md) before continuing.
 
@@ -29,7 +29,7 @@ This exercise starts from a supplied solution that contains a working, but naive
 
 1. On the **Solutions** page, select **Import solution**, select **Browse**, choose the file you downloaded, and select **Next**.
 
-1. On the connections step, select **+ New connection** for each of the two connection references it lists — **Lab 08 Dataverse (approval flow)** and **Lab 08 Dataverse (child flow)** — choose **Microsoft Dataverse**, and sign in with your own credentials. Use your own connection for both rows, even though one of them moves to a service principal later in this exercise.
+1. On the connections step, wait for **Lab 08 Dataverse (approval flow)** and **Lab 08 Dataverse (child flow)** to load. If both show a valid connection for your lab account, keep them. Otherwise, select or create a **Microsoft Dataverse** connection for the lab account. Use that account for both references; the approval flow moves to a service principal later.
 
 1. Select **Import**, and wait for the import to finish.
 
@@ -49,7 +49,7 @@ This exercise starts from a supplied solution that contains a working, but naive
 1. Create or select the application user for this service principal:
 
     1. Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com){:target="_blank"} at `https://admin.powerplatform.microsoft.com`.
-    1. Select **Environments**, select your developer environment, and select **Settings**.
+    1. Select **Manage** > **Environments**, select your lab environment, and select **Settings**.
     1. Select **Users + permissions** > **Application users**. Compare the **App ID** column with your registration's **Application (client) ID**, rather than relying on its display name. If a matching user exists, confirm it's active and has **Equipment Integration** and **Basic User**. Assign any missing role, then skip the remaining creation steps.
     1. If no matching user exists, select **+ New app user**, select **+ Add an app**, and find your registration. Verify its application ID, select it, and select **Add**.
     1. Select a **Business unit**, then select the edit icon next to security roles and assign **Equipment Integration** and **Basic User**. Select **Save**, confirm the role assignment, and select **Create**.
@@ -70,7 +70,7 @@ The supplied **Lab 08 approval flow** triggers on every change to a request, has
 
 1. In the Power Apps maker portal, confirm the selected environment, open **Solutions** > **Default Solution** > **Objects** > **Environment variables**, and open **Availability mode** (`eqp_AvailabilityMode`). In **Edit Availability mode**, enter `Error` in **Current Value** and select **Save**. Reopen the variable to confirm the stored current value.
 
-    > **Important**: Use the solution named **Default Solution**, not **Common Data Services Default Solution** or the managed **Equipment Provisioning (base)** solution. Edit only **Current Value** and leave **Default Value** unchanged. A current value for a managed environment variable is an unmanaged customization. You can type into an empty **Current Value** field; you don't need to reimport the base solution or publish separately to save it.
+    > **Important**: Use the solution named **Default Solution**, not **Common Data Services Default Solution** or the managed **Equipment Provisioning (base)** solution. Edit only **Current Value** and leave **Default Value** unchanged. You can type into an empty **Current Value** field; you don't need to reimport the base solution or publish separately to save it.
 
 1. In the **Equipment Provisioning** app, open `REQ-SEED-003` and change **Request status** to **Approved**. Save.
 

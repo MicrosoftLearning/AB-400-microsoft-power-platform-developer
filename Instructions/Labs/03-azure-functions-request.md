@@ -30,7 +30,7 @@ This exercise should take approximately **30** minutes to complete.
 To complete this exercise, you need:
 
 - An [Azure subscription](https://azure.microsoft.com/free/){:target="_blank"} at `https://azure.microsoft.com/free/`, with permission to create a resource group and deploy function app resources into it
-- A Power Platform developer environment in the same Microsoft Entra tenant as the Azure subscription, with the **Equipment Provisioning (base)** solution installed (confirmed in the first task below)
+- A Dataverse lab environment in the same Microsoft Entra tenant as the Azure subscription, with the **Equipment Provisioning (base)** solution installed (confirmed in the first task below)
 - [Visual Studio Code](https://code.visualstudio.com/){:target="_blank"} at `https://code.visualstudio.com/`
 - The [.NET SDK](https://dotnet.microsoft.com/download){:target="_blank"} at `https://dotnet.microsoft.com/download`, version 8 or later
 - [Azure Functions Core Tools](https://learn.microsoft.com/azure/azure-functions/functions-run-local){:target="_blank"} at `https://learn.microsoft.com/azure/azure-functions/functions-run-local`, version 4
@@ -40,7 +40,7 @@ To complete this exercise, you need:
 
 Every exercise that uses Dataverse starts the same way: confirm the shared base solution is present, then reset the seed data so the records this exercise uses are in their starting state.
 
-1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, and select your developer environment.
+1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, and select your lab environment.
 1. Select **Solutions**, and confirm that **Equipment Provisioning (base)** is listed. If it isn't, follow the import steps in the [setup instructions](./00-setup.md), then come back to this exercise.
 1. Open the **Equipment Provisioning** app.
 1. In the site map, under **Equipment provisioning**, select **Requests**.
@@ -113,7 +113,7 @@ An Azure resource's managed identity can't sign in to Dataverse until it exists 
     ```
 
 1. Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com){:target="_blank"} at `https://admin.powerplatform.microsoft.com`.
-1. Select **Environments**, then select your developer environment.
+1. Select **Manage** > **Environments**, then select your lab environment.
 1. Select **Settings** > **Users + permissions** > **Application users**.
 1. Check for an existing application user whose **App ID** matches the managed identity's application ID. If one exists, confirm it's active and has **Equipment Integration** and **Basic User**, then skip the remaining creation steps. Otherwise, select **+ New app user**.
 1. Select **+ Add an app**. Search for the application ID you noted in step 1, select it, and select **Add**.

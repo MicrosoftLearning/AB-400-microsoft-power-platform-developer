@@ -34,13 +34,13 @@ To complete this exercise, you need:
 - The .NET Framework 4.8 targeting pack. If it isn't already installed, Visual Studio prompts you to install it the first time you build a project that targets it.
 - The [Power Platform CLI](https://learn.microsoft.com/power-platform/developer/cli/introduction){:target="_blank"} at `https://learn.microsoft.com/power-platform/developer/cli/introduction`, used to launch the Plug-in Registration Tool.
 - The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli){:target="_blank"} at `https://learn.microsoft.com/cli/azure/install-azure-cli`, used in this exercise to get an access token for a direct Web API call.
-- A Dataverse environment where you have the **System Administrator** or **System Customizer** security role. The owner of a developer environment already has this role by default.
+- A Dataverse lab environment where you have the **System Administrator** or **System Customizer** security role.
 
 > **Note**: If you have GitHub Copilot available in Visual Studio, feel free to use it to help draft or review the plug-in code in this exercise — it isn't required, and every code block you need is provided.
 
 ## Before you start
 
-This exercise assumes you already have a Dataverse developer environment with the **Equipment Provisioning (base)** solution installed, as described in [Set up your lab environment](./00-setup.md). If you haven't completed that setup, do so now before continuing.
+This exercise assumes you already have a Dataverse lab environment with the **Equipment Provisioning (base)** solution installed, as described in [Set up your lab environment](./00-setup.md). If you haven't completed that setup, do so now before continuing.
 
 1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, and confirm the environment selector shows the environment you're using for these exercises.
 

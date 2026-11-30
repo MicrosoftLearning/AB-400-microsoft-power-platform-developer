@@ -26,9 +26,9 @@ This exercise should take approximately **40** minutes to complete.
 
 ## Before you start
 
-Before you start this exercise, confirm your developer environment has the Equipment Provisioning base solution installed, reset the lab data, and sign in to the Power Platform CLI. Every Dataverse exercise in this course starts the same way.
+Before you start this exercise, confirm your lab environment has the Equipment Provisioning base solution installed and allows unmanaged solution imports. Then reset the lab data and sign in to the Power Platform CLI.
 
-1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, and confirm the environment selector shows the developer environment you're using for these exercises.
+1. Sign in to the [Power Apps maker portal](https://make.powerapps.com){:target="_blank"} at `https://make.powerapps.com`, and confirm the environment selector shows your lab environment.
 1. In the left navigation pane, select **Solutions**, and confirm that **Equipment Provisioning (base)** is listed. If it isn't installed yet, follow the import steps in [Set up your environment](./00-setup.md) before you continue.
 1. In the left navigation pane, select **Apps**, and open the **Equipment Provisioning** app. In the site map, select **Requests**.
 1. On the command bar, select **Reset lab data**. Wait for the progress indicator to finish, review the summary in the dialog that appears, and then close it.
